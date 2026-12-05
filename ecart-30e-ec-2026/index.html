@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Écart au 30e, EC 2026</title>
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f5f7fa; --surface:#ffffff; --fg:#14202e; --muted:#5b6b7d; --line:#dbe2ea;
+  --sl:#5ab4e8; --gs:#f2a0c4; --sl-soft:#e2f2fc; --gs-soft:#fde8f1; --sl-ink:#1f74a8; --gs-ink:#b8457f;
+  --fr-ink:#2b3a8f; --fr-soft:#e4e8fa;
+  --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0f1720; --surface:#16212d; --fg:#e6edf4; --muted:#93a3b5; --line:#2a3847;
+  --sl:#7cc6f2; --gs:#f5b3d0; --sl-soft:#16324a; --gs-soft:#3e2131; --sl-ink:#9ad4f5; --gs-ink:#f7c1d9;
+  --fr-ink:#b4c0ff; --fr-soft:#262f5c; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:32px 16px 48px;display:flex;flex-direction:column;gap:28px}
+header{display:flex;flex-direction:column;gap:6px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-weight:600;font-size:24px;margin:0 0 4px;letter-spacing:.01em}
+.lede{color:var(--muted);max-width:68ch;margin:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0;break-inside:avoid}
+.sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+.tag{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:500;padding:1px 7px;border-radius:4px}
+.tag.SL{background:var(--sl-soft);color:var(--sl-ink)} .tag.GS{background:var(--gs-soft);color:var(--gs-ink)}
+.fr{background:var(--fr-soft);color:var(--fr-ink);font-weight:600;padding:0 4px;border-radius:3px}
+td.nfr{color:var(--fr-ink);font-weight:600}
+.bib{white-space:nowrap;display:inline-block;margin:0 10px 2px 0;padding:0 3px;border-radius:3px}
+.flag{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:14px;margin-left:3px}
+.nations{display:flex;flex-wrap:wrap;gap:8px}
+.nat{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-width:0}
+.nat .flag{font-size:20px;margin:0}
+.nat .code{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.nat .cnt{font-family:var(--display);font-size:22px;font-weight:700;line-height:1}
+.nat .det{font-size:11.5px;color:var(--muted);font-family:var(--mono)}
+.nat.isfr{background:var(--fr-soft);border-color:transparent}
+.nat.isfr .cnt{color:var(--fr-ink)}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.card h3{margin:0;font-family:var(--display);font-size:20px;font-weight:600;display:flex;align-items:center;gap:8px}
+.card dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14px}
+.card dt{color:var(--muted)} .card dd{margin:0;font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.card .big{font-family:var(--display);font-size:34px;font-weight:700;line-height:1}
+.card.SL .big{color:var(--sl-ink)} .card.GS .big{color:var(--gs-ink)}
+.card .bigl{font-size:12px;color:var(--muted);margin-top:-6px}
+.chart{overflow-x:auto}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--muted);margin-bottom:8px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:2px;display:inline-block}
+svg text{fill:var(--muted);font-family:var(--body);font-size:12px}
+svg .val{fill:var(--fg);font-family:var(--mono);font-size:11.5px}
+svg .grid{stroke:var(--line);stroke-width:1}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:760px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.bibs{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+td.place{font-weight:500;white-space:nowrap} td.place small{color:var(--muted);font-weight:400;margin-left:4px}
+.hi{font-weight:600;color:var(--fg)}
+.bibs b{color:var(--fg);font-weight:600}
+.note{font-size:13px;color:var(--muted);margin:0;max-width:75ch}
+@media (max-width:700px){.summary{grid-template-columns:1fr}}
+@media print{:root{color-scheme:light}body{font-size:12px}.wrap{padding:0;gap:14px}table{min-width:0;font-size:11px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Coupe d'Europe hommes · saison 2025-26 · 1re manche</div>
+    <h1>Écart au 30e et dossards 31+ dans le top 30</h1>
+    <p class="lede">Pour chaque course de slalom et de géant : à combien du meilleur temps de la 1re manche se trouve le 30e, et combien de coureurs partis au-delà du dossard 30 entrent dans le top 30, et parmi eux combien de Français.</p>
+  </header>
+
+  <section class="panel">
+    <h2>Synthèse</h2>
+    <p class="sub">Moyennes par course.</p>
+    <div class="summary" id="summary"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Dossards 31+ dans le top 30, par nation</h2>
+    <p class="sub">Nombre total sur les 19 courses, avec le détail slalom / géant.</p>
+    <div class="nations" id="nations"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Écart du 30e au vainqueur de manche</h2>
+    <p class="sub">En % du meilleur temps de la 1re manche, course par course.</p>
+    <div class="legend"><span><i style="background:var(--sl)"></i>Slalom (SL)</span><span><i style="background:var(--gs)"></i>Géant (GS)</span></div>
+    <div class="chart" id="chart"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Détail des 19 courses</h2>
+    <p class="sub">Les dossards 31+ sont listés dans l'ordre du classement de la 1re manche ; chaque dossard est suivi du drapeau de sa nation (survolez-le pour son nom) ; en gras, ceux de 50 et plus ; <span class="fr">surlignés</span>, les Français.</p>
+    <div class="tablewrap"><table id="tbl">
+      <thead><tr>
+        <th>Date</th><th>Lieu</th><th>Disc.</th><th class="n">Classés M1</th><th class="n">Vainqueur M1</th><th class="n">30e M1</th><th class="n">Écart (s)</th><th class="n">Écart (%)</th><th class="n">Dossards 31+</th><th class="n">dont FRA</th><th>Liste</th>
+      </tr></thead><tbody></tbody>
+    </table></div>
+  </section>
+
+  <p class="note">Source : base FISmainDB (tables A_raceal et A_resultal), courses EC hommes SL et GS de la saison 2026 ayant au moins un temps en 1re manche. Temps en secondes. Aucune course n'a d'ex-aequo à la 30e place.</p>
+</div>
+
+<script>
+const D=[
+["21/11/2025","Levi","FIN","SL",52,57.52,59.83,2.31,4.02,9,"35 NOR, 32 ITA, 31 BRA, 55 CAN, 36 AUT, 48 CRO, 33 CAN, 69 NOR, 63 USA",0],
+["23/11/2025","Storklinten","SWE","SL",43,53.77,57.40,3.63,6.75,10,"35 CRO, 41 NOR, 40 AUT, 38 FIN, 31 BRA, 34 ITA, 37 USA, 55 SWE, 49 AUT, 36 CAN",0],
+["04/12/2025","Zinal","SUI","GS",48,67.96,70.42,2.46,3.62,9,"38 FRA, 68 FRA, 41 SUI, 69 AUS, 31 SUI, 34 FIN, 55 FRA, 40 GER, 47 GBR",3],
+["05/12/2025","Zinal","SUI","GS",50,68.92,71.12,2.20,3.19,8,"42 NOR, 35 FRA, 38 FRA, 34 GBR, 36 SUI, 44 AUT, 56 FRA, 64 FRA",4],
+["16/12/2025","Valloire","FRA","GS",73,77.50,80.11,2.61,3.37,8,"31 AUS, 32 JPN, 42 CAN, 48 GBR, 35 USA, 40 FRA, 46 FRA, 50 JPN",2],
+["17/12/2025","Valloire","FRA","GS",52,74.03,76.85,2.82,3.81,8,"42 FRA, 37 FRA, 36 FRA, 33 JPN, 34 ARG, 62 FRA, 65 MAR, 52 JPN",4],
+["19/12/2025","Obereggen","ITA","SL",46,49.86,53.44,3.58,7.18,10,"33 FRA, 34 SWE, 35 GER, 42 USA, 40 NOR, 36 SUI, 59 USA, 44 JPN, 39 ITA, 67 GBR",1],
+["20/12/2025","Val di Fassa","ITA","SL",44,52.97,56.52,3.55,6.70,4,"40 ITA, 32 USA, 37 SWE, 39 SUI",0],
+["13/01/2026","Crans Montana","SUI","SL",40,49.65,54.56,4.91,9.89,10,"31 FRA, 32 ITA, 38 ITA, 48 CRO, 34 NOR, 43 JPN, 46 CAN, 56 CAN, 72 FRA, 36 NOR",2],
+["14/01/2026","Crans Montana","SUI","SL",44,51.95,56.46,4.51,8.68,9,"34 CRO, 36 JPN, 39 AUT, 33 NOR, 42 SUI, 43 AUT, 38 GER, 44 FRA, 60 AUT",1],
+["21/01/2026","Turnau","AUT","GS",80,67.42,68.91,1.49,2.21,9,"47 AUS, 35 ESP, 48 USA, 58 USA, 41 AUT, 44 LTU, 36 FRA, 33 DEN, 67 SWE",1],
+["22/01/2026","Turnau","AUT","GS",76,69.07,70.42,1.35,1.95,6,"43 USA, 41 SWE, 34 ESP, 31 JPN, 49 SWE, 40 AUT",0],
+["03/02/2026","Baqueira-Beret","ESP","SL",54,54.94,57.60,2.66,4.84,8,"46 SUI, 36 AUT, 38 CAN, 47 AUT, 32 SUI, 33 CAN, 39 FRA, 53 FRA",2],
+["04/02/2026","Baqueira-Beret","ESP","SL",39,55.39,58.84,3.45,6.23,9,"33 NOR, 35 AUT, 31 NOR, 43 AUT, 46 ESP, 51 FRA, 45 NOR, 72 FRA, 66 ITA",2],
+["14/02/2026","Berchtesgaden","GER","GS",65,51.15,53.52,2.37,4.63,4,"42 ITA, 31 ESP, 32 SWE, 37 SUI",0],
+["23/02/2026","Norefjell","NOR","GS",53,76.32,78.61,2.29,3.00,7,"41 AUT, 32 FRA, 33 SUI, 58 CAN, 65 NOR, 35 SUI, 56 AUT",1],
+["24/02/2026","Norefjell","NOR","GS",39,68.78,71.99,3.21,4.67,11,"41 USA, 45 NOR, 32 USA, 34 SWE, 53 SUI, 33 SWE, 54 SLO, 66 NOR, 44 FRA, 60 NOR, 36 SUI",1],
+["24/03/2026","Schladming","AUT","GS",34,71.57,75.54,3.97,5.55,7,"34 SUI, 42 AUT, 39 AUT, 35 AUT, 38 NOR, 40 AUT, 41 AUT",0],
+["25/03/2026","Schladming","AUT","SL",31,53.27,58.28,5.01,9.40,10,"33 CRO, 32 NOR, 41 AUT, 31 SWE, 42 AUT, 44 AUT, 35 SWE, 36 GER, 40 AUT, 37 FIN",0]
+];
+const fr=(v,d=2)=>v.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+// synthèse
+function stats(rows){const n=rows.length,s=k=>rows.reduce((a,r)=>a+r[k],0);return{n,sec:s(7)/n,pct:s(8)/n,bibs:s(9)/n,tot:s(9),fra:s(11),mx:rows.reduce((a,r)=>r[8]>a[8]?r:a),mn:rows.reduce((a,r)=>r[8]<a[8]?r:a)}}
+const groups=[["SL","Slalom",D.filter(r=>r[3]==="SL")],["GS","Géant",D.filter(r=>r[3]==="GS")],["ALL","Toutes",D]];
+document.getElementById('summary').innerHTML=groups.map(([k,lab,rows])=>{const s=stats(rows);
+ return `<div class="card ${k}"><h3>${k==="ALL"?"":`<span class="tag ${k}">${k}</span>`}${lab}</h3>
+ <div class="big">${fr(s.pct)} %</div><div class="bigl">écart moyen au 30e</div>
+ <dl><dt>Courses</dt><dd>${s.n}</dd><dt>Écart moyen</dt><dd>${fr(s.sec)} s</dd><dt>Dossards 31+ / course</dt><dd>${fr(s.bibs,1)}</dd>
+ <dt>dont français</dt><dd>${s.fra} / ${s.tot} (${fr(100*s.fra/s.tot,0)} %)</dd>
+ <dt>Plus grand écart</dt><dd>${fr(s.mx[8])} %</dd><dt>Plus petit écart</dt><dd>${fr(s.mn[8])} %</dd></dl></div>`}).join('');
+{const tot=D.reduce((a,r)=>a+r[9],0),places=D.length*30;
+ document.querySelector('.card:not(.SL):not(.GS) dl').insertAdjacentHTML('beforeend',`<dt>Places top 30 prises par un 31+</dt><dd>${tot} / ${places} (${fr(100*tot/places,0)} %)</dd>`);}
+
+// nations : code FIS -> [code ISO pour le drapeau, nom]
+const NAT={ARG:['AR','Argentine'],AUS:['AU','Australie'],AUT:['AT','Autriche'],BRA:['BR','Brésil'],CAN:['CA','Canada'],CRO:['HR','Croatie'],DEN:['DK','Danemark'],ESP:['ES','Espagne'],FIN:['FI','Finlande'],FRA:['FR','France'],GBR:['GB','Grande-Bretagne'],GER:['DE','Allemagne'],ITA:['IT','Italie'],JPN:['JP','Japon'],LTU:['LT','Lituanie'],MAR:['MA','Maroc'],NOR:['NO','Norvège'],SLO:['SI','Slovénie'],SUI:['CH','Suisse'],SWE:['SE','Suède'],USA:['US','États-Unis']};
+const flag=c=>{const iso=NAT[c]?.[0];return iso?String.fromCodePoint(...[...iso].map(ch=>0x1F1E6+ch.charCodeAt(0)-65)):c};
+const natName=c=>NAT[c]?.[1]||c;
+{const T={};D.forEach(r=>r[10].split(', ').forEach(b=>{const c=b.split(' ')[1];if(!c)return;(T[c]??={tot:0,SL:0,GS:0});T[c].tot++;T[c][r[3]]++;}));
+ document.getElementById('nations').innerHTML=Object.entries(T).sort((a,b)=>b[1].tot-a[1].tot||a[0].localeCompare(b[0])).map(([c,v])=>`<div class="nat${c==='FRA'?' isfr':''}" title="${esc(natName(c))}"><span class="flag">${flag(c)}</span><div><div class="cnt">${v.tot}</div><div class="code">${c}</div></div><div class="det">SL ${v.SL}<br>GS ${v.GS}</div></div>`).join('');}
+
+// graphique barres horizontales
+(function(){
+ const rowH=24,top=8,left=170,right=60,W=760,max=10,H=top+D.length*rowH+26;
+ const x=v=>left+(W-left-right)*v/max;
+ let g='';
+ for(let t=0;t<=max;t+=2){g+=`<line class="grid" x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${H-22}"/><text x="${x(t)}" y="${H-6}" text-anchor="middle">${t} %</text>`;}
+ D.forEach((r,i)=>{const y=top+i*rowH;const c=r[3]==="SL"?"var(--sl)":"var(--gs)";
+  g+=`<text x="${left-10}" y="${y+16}" text-anchor="end">${esc(r[1])} · ${r[0].slice(0,5)}</text>`;
+  g+=`<rect x="${left}" y="${y+5}" width="${x(r[8])-left}" height="${rowH-10}" rx="2" fill="${c}"/>`;
+  g+=`<text class="val" x="${x(r[8])+6}" y="${y+16}">${fr(r[8])} %</text>`;});
+ document.getElementById('chart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:560px" role="img" aria-label="Écart du 30e en pourcentage par course">${g}</svg>`;
+})();
+
+// tableau
+const mx=Math.max(...D.map(r=>r[8])),mn=Math.min(...D.map(r=>r[8]));
+document.querySelector('#tbl tbody').innerHTML=D.map(r=>`<tr>
+ <td class="n" style="text-align:left">${r[0]}</td>
+ <td class="place">${esc(r[1])}<small>${r[2]}</small></td>
+ <td><span class="tag ${r[3]}">${r[3]}</span></td>
+ <td class="n">${r[4]}</td><td class="n">${fr(r[5])}</td><td class="n">${fr(r[6])}</td>
+ <td class="n">${fr(r[7])}</td><td class="n ${r[8]===mx||r[8]===mn?'hi':''}">${fr(r[8])} %</td>
+ <td class="n">${r[9]}</td>
+ <td class="n ${r[11]?'nfr':''}">${r[11]||'–'}</td>
+ <td class="bibs">${r[10].split(', ').map(b=>{const [n0,c]=b.split(' '),n=+n0,t=n>=50?`<b>${n}</b>`:`${n}`;return `<span class="bib${c==='FRA'?' fr':''}" title="${esc(natName(c))}">${t}<span class="flag" aria-label="${c}">${flag(c)}</span></span>`}).join('')}</td></tr>`).join('');
+</script>
+</body>
+</html>
