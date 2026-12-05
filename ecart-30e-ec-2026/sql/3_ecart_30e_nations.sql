@@ -1,4 +1,5 @@
--- Écart au 30e de la 1re manche + dossards 31+ dans le top 30, avec la nation de chaque dossard
+-- Écart au 30e de la 1re manche + dossards 31+ dans le top 30, avec la nation et la place en M1 de chaque dossard
+-- Liste des dossards 31+ au format « dossard nation place », ex. « 35 NOR 12 » = dossard 35, Norvège, 12e de la 1re manche
 -- Coupe d'Europe (EC), SL et GS, saison 2026, hommes
 -- Base FISmainDB : A_raceal (courses alpines), A_resultal (résultats alpins)
 -- Pour les femmes : remplacer 'M' par 'W' ; pour une autre saison : changer 2026
@@ -30,6 +31,7 @@ m1 AS (
 classe AS (
   SELECT m1.*,
          ROW_NUMBER() OVER (PARTITION BY Raceid ORDER BY t1, Bib) AS rn,
+         RANK()       OVER (PARTITION BY Raceid ORDER BY t1)      AS place_m1,
          MIN(t1)      OVER (PARTITION BY Raceid)                 AS t_vainqueur,
          COUNT(*)     OVER (PARTITION BY Raceid)                 AS nb_classes_m1
   FROM m1
@@ -47,7 +49,7 @@ top30 AS (
          SUM(c.Bib >= 31)                              AS nb_dossards_31_plus,
          SUM(c.Bib >= 31 AND c.nat_coureur = 'FRA')    AS nb_dossards_31_plus_FRA,
          GROUP_CONCAT(CASE WHEN c.Bib >= 31
-                           THEN CONCAT(c.Bib, ' ', c.nat_coureur)
+                           THEN CONCAT(c.Bib, ' ', c.nat_coureur, ' ', c.place_m1)
                       END ORDER BY c.t1 SEPARATOR ', ') AS dossards_31_plus
   FROM classe c
   JOIN seuil s USING (Raceid)
