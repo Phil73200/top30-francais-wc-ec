@@ -46,6 +46,11 @@ td.nfr{color:var(--fr-ink);font-weight:600}
 .nat.isfr .cnt{color:var(--fr-ink)}
 .pl{font-size:11px;color:var(--muted);margin-left:4px}
 .pl.top{color:var(--fg);font-weight:600}
+.nm{font-family:var(--body);font-size:12px;margin-left:5px;color:var(--fr-ink)}
+.frlist{width:100%;min-width:0;font-size:14px}
+.frlist td,.frlist th{padding:6px 10px}
+.frlist td.name{font-weight:600;white-space:nowrap}
+.frlist td.det{color:var(--muted);font-size:13px}
 .summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
 .card h3{margin:0;font-family:var(--display);font-size:20px;font-weight:600;display:flex;align-items:center;gap:8px}
@@ -96,6 +101,12 @@ td.place{font-weight:500;white-space:nowrap} td.place small{color:var(--muted);f
   </section>
 
   <section class="panel">
+    <h2>Les Français entrés dans le top 30 avec un dossard 31+</h2>
+    <p class="sub">Classés par nombre de remontées, puis par meilleure place en 1re manche.</p>
+    <div class="tablewrap"><table class="frlist" id="frlist"><thead><tr><th>Coureur</th><th class="n">Remontées</th><th class="n">Meilleure place</th><th>Détail (course, dossard → place)</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="panel">
     <h2>Écart du 30e au vainqueur de manche</h2>
     <p class="sub">En % du meilleur temps de la 1re manche, course par course.</p>
     <div class="legend"><span><i style="background:var(--sl)"></i>Slalom (SL)</span><span><i style="background:var(--gs)"></i>Géant (GS)</span></div>
@@ -104,7 +115,7 @@ td.place{font-weight:500;white-space:nowrap} td.place small{color:var(--muted);f
 
   <section class="panel">
     <h2>Détail des 19 courses</h2>
-    <p class="sub">Les dossards 31+ sont listés dans l'ordre du classement de la 1re manche ; chaque dossard est suivi du drapeau de sa nation (survolez-le pour son nom) et de sa place en 1re manche, en gras dans le top 10 ; en gras, ceux de 50 et plus ; <span class="fr">surlignés</span>, les Français.</p>
+    <p class="sub">Les dossards 31+ sont listés dans l'ordre du classement de la 1re manche ; chaque dossard est suivi du drapeau de sa nation (survolez-le pour son nom) et de sa place en 1re manche, en gras dans le top 10 ; pour les Français, le nom du coureur ; en gras, ceux de 50 et plus ; <span class="fr">surlignés</span>, les Français.</p>
     <div class="tablewrap"><table id="tbl">
       <thead><tr>
         <th>Date</th><th>Lieu</th><th>Disc.</th><th class="n">Classés M1</th><th class="n">Vainqueur M1</th><th class="n">30e M1</th><th class="n">Écart (s)</th><th class="n">Écart (%)</th><th class="n">Dossards 31+</th><th class="n">dont FRA</th><th class="n">Meilleure place 31+</th><th>Liste</th>
@@ -119,21 +130,21 @@ td.place{font-weight:500;white-space:nowrap} td.place small{color:var(--muted);f
 const D=[
 ["21/11/2025","Levi","FIN","SL",52,57.52,59.83,2.31,4.02,9,"35 NOR 7, 32 ITA 17, 31 BRA 19, 55 CAN 22, 36 AUT 23, 48 CRO 25, 33 CAN 28, 69 NOR 29, 63 USA 30",0],
 ["23/11/2025","Storklinten","SWE","SL",43,53.77,57.40,3.63,6.75,10,"35 CRO 13, 41 NOR 17, 40 AUT 18, 38 FIN 21, 31 BRA 23, 34 ITA 24, 37 USA 25, 55 SWE 26, 49 AUT 29, 36 CAN 30",0],
-["04/12/2025","Zinal","SUI","GS",48,67.96,70.42,2.46,3.62,9,"38 FRA 12, 68 FRA 18, 41 SUI 21, 69 AUS 23, 31 SUI 24, 34 FIN 26, 55 FRA 27, 40 GER 28, 47 GBR 29",3],
-["05/12/2025","Zinal","SUI","GS",50,68.92,71.12,2.20,3.19,8,"42 NOR 15, 35 FRA 16, 38 FRA 23, 34 GBR 23, 36 SUI 27, 44 AUT 28, 56 FRA 29, 64 FRA 30",4],
-["16/12/2025","Valloire","FRA","GS",73,77.50,80.11,2.61,3.37,8,"31 AUS 13, 32 JPN 16, 42 CAN 20, 48 GBR 21, 35 USA 23, 40 FRA 25, 46 FRA 27, 50 JPN 30",2],
-["17/12/2025","Valloire","FRA","GS",52,74.03,76.85,2.82,3.81,8,"42 FRA 7, 37 FRA 15, 36 FRA 20, 33 JPN 23, 34 ARG 25, 62 FRA 27, 65 MAR 28, 52 JPN 29",4],
-["19/12/2025","Obereggen","ITA","SL",46,49.86,53.44,3.58,7.18,10,"33 FRA 16, 34 SWE 17, 35 GER 18, 42 USA 22, 40 NOR 24, 36 SUI 25, 59 USA 26, 44 JPN 28, 39 ITA 29, 67 GBR 30",1],
+["04/12/2025","Zinal","SUI","GS",48,67.96,70.42,2.46,3.62,9,"38 FRA 12 LARDON Thomas, 68 FRA 18 HUOT-MARCHAND Nash, 41 SUI 21, 69 AUS 23, 31 SUI 24, 34 FIN 26, 55 FRA 27 SILVESTRE Paul, 40 GER 28, 47 GBR 29",3],
+["05/12/2025","Zinal","SUI","GS",50,68.92,71.12,2.20,3.19,8,"42 NOR 15, 35 FRA 16 LARDON Thomas, 38 FRA 23 SILVESTRE Paul, 34 GBR 23, 36 SUI 27, 44 AUT 28, 56 FRA 29 SKABAR Jonas, 64 FRA 30 TALAYRACH Clement",4],
+["16/12/2025","Valloire","FRA","GS",73,77.50,80.11,2.61,3.37,8,"31 AUS 13, 32 JPN 16, 42 CAN 20, 48 GBR 21, 35 USA 23, 40 FRA 25 AULNETTE Auguste, 46 FRA 27 LARDON Thomas, 50 JPN 30",2],
+["17/12/2025","Valloire","FRA","GS",52,74.03,76.85,2.82,3.81,8,"42 FRA 7 ORECCHIONI Diego, 37 FRA 15 LARDON Thomas, 36 FRA 20 BARALDI Lio, 33 JPN 23, 34 ARG 25, 62 FRA 27 SKABAR Jonas, 65 MAR 28, 52 JPN 29",4],
+["19/12/2025","Obereggen","ITA","SL",46,49.86,53.44,3.58,7.18,10,"33 FRA 16 SILVESTRE Paul, 34 SWE 17, 35 GER 18, 42 USA 22, 40 NOR 24, 36 SUI 25, 59 USA 26, 44 JPN 28, 39 ITA 29, 67 GBR 30",1],
 ["20/12/2025","Val di Fassa","ITA","SL",44,52.97,56.52,3.55,6.70,4,"40 ITA 24, 32 USA 26, 37 SWE 27, 39 SUI 30",0],
-["13/01/2026","Crans Montana","SUI","SL",40,49.65,54.56,4.91,9.89,10,"31 FRA 12, 32 ITA 18, 38 ITA 21, 48 CRO 22, 34 NOR 23, 43 JPN 25, 46 CAN 26, 56 CAN 27, 72 FRA 28, 36 NOR 29",2],
-["14/01/2026","Crans Montana","SUI","SL",44,51.95,56.46,4.51,8.68,9,"34 CRO 9, 36 JPN 12, 39 AUT 13, 33 NOR 20, 42 SUI 26, 43 AUT 27, 38 GER 28, 44 FRA 29, 60 AUT 30",1],
-["21/01/2026","Turnau","AUT","GS",80,67.42,68.91,1.49,2.21,9,"47 AUS 14, 35 ESP 16, 48 USA 17, 58 USA 18, 41 AUT 23, 44 LTU 24, 36 FRA 27, 33 DEN 28, 67 SWE 29",1],
+["13/01/2026","Crans Montana","SUI","SL",40,49.65,54.56,4.91,9.89,10,"31 FRA 12 AZZOLIN Antoine, 32 ITA 18, 38 ITA 21, 48 CRO 22, 34 NOR 23, 43 JPN 25, 46 CAN 26, 56 CAN 27, 72 FRA 28 VITALE Flavio, 36 NOR 29",2],
+["14/01/2026","Crans Montana","SUI","SL",44,51.95,56.46,4.51,8.68,9,"34 CRO 9, 36 JPN 12, 39 AUT 13, 33 NOR 20, 42 SUI 26, 43 AUT 27, 38 GER 28, 44 FRA 29 VITALE Flavio, 60 AUT 30",1],
+["21/01/2026","Turnau","AUT","GS",80,67.42,68.91,1.49,2.21,9,"47 AUS 14, 35 ESP 16, 48 USA 17, 58 USA 18, 41 AUT 23, 44 LTU 24, 36 FRA 27 SILVESTRE Paul, 33 DEN 28, 67 SWE 29",1],
 ["22/01/2026","Turnau","AUT","GS",76,69.07,70.42,1.35,1.95,6,"43 USA 18, 41 SWE 19, 34 ESP 21, 31 JPN 22, 49 SWE 28, 40 AUT 29",0],
-["03/02/2026","Baqueira-Beret","ESP","SL",54,54.94,57.60,2.66,4.84,8,"46 SUI 14, 36 AUT 15, 38 CAN 20, 47 AUT 21, 32 SUI 21, 33 CAN 27, 39 FRA 28, 53 FRA 29",2],
-["04/02/2026","Baqueira-Beret","ESP","SL",39,55.39,58.84,3.45,6.23,9,"33 NOR 9, 35 AUT 20, 31 NOR 21, 43 AUT 23, 46 ESP 25, 51 FRA 27, 45 NOR 28, 72 FRA 29, 66 ITA 30",2],
+["03/02/2026","Baqueira-Beret","ESP","SL",54,54.94,57.60,2.66,4.84,8,"46 SUI 14, 36 AUT 15, 38 CAN 20, 47 AUT 21, 32 SUI 21, 33 CAN 27, 39 FRA 28 VITALE Flavio, 53 FRA 29 LOPEZ Theo",2],
+["04/02/2026","Baqueira-Beret","ESP","SL",39,55.39,58.84,3.45,6.23,9,"33 NOR 9, 35 AUT 20, 31 NOR 21, 43 AUT 23, 46 ESP 25, 51 FRA 27 LOPEZ Theo, 45 NOR 28, 72 FRA 29 SKABAR Jonas, 66 ITA 30",2],
 ["14/02/2026","Berchtesgaden","GER","GS",65,51.15,53.52,2.37,4.63,4,"42 ITA 20, 31 ESP 25, 32 SWE 26, 37 SUI 28",0],
-["23/02/2026","Norefjell","NOR","GS",53,76.32,78.61,2.29,3.00,7,"41 AUT 17, 32 FRA 24, 33 SUI 25, 58 CAN 26, 65 NOR 27, 35 SUI 28, 56 AUT 30",1],
-["24/02/2026","Norefjell","NOR","GS",39,68.78,71.99,3.21,4.67,11,"41 USA 16, 45 NOR 20, 32 USA 21, 34 SWE 22, 53 SUI 23, 33 SWE 24, 54 SLO 25, 66 NOR 27, 44 FRA 28, 60 NOR 29, 36 SUI 30",1],
+["23/02/2026","Norefjell","NOR","GS",53,76.32,78.61,2.29,3.00,7,"41 AUT 17, 32 FRA 24 HUOT-MARCHAND Nash, 33 SUI 25, 58 CAN 26, 65 NOR 27, 35 SUI 28, 56 AUT 30",1],
+["24/02/2026","Norefjell","NOR","GS",39,68.78,71.99,3.21,4.67,11,"41 USA 16, 45 NOR 20, 32 USA 21, 34 SWE 22, 53 SUI 23, 33 SWE 24, 54 SLO 25, 66 NOR 27, 44 FRA 28 SKABAR Jonas, 60 NOR 29, 36 SUI 30",1],
 ["24/03/2026","Schladming","AUT","GS",34,71.57,75.54,3.97,5.55,7,"34 SUI 23, 42 AUT 25, 39 AUT 26, 35 AUT 27, 38 NOR 28, 40 AUT 29, 41 AUT 30",0],
 ["25/03/2026","Schladming","AUT","SL",31,53.27,58.28,5.01,9.40,10,"33 CRO 11, 32 NOR 14, 41 AUT 17, 31 SWE 21, 42 AUT 22, 44 AUT 25, 35 SWE 26, 36 GER 27, 40 AUT 28, 37 FIN 30",0]
 ];
@@ -159,6 +170,10 @@ const natName=c=>NAT[c]?.[1]||c;
 {const T={};D.forEach(r=>r[10].split(', ').forEach(b=>{const [,c,p]=b.split(' ');if(!c)return;(T[c]??={tot:0,SL:0,GS:0,best:99});T[c].tot++;T[c][r[3]]++;T[c].best=Math.min(T[c].best,+p);}));
  document.getElementById('nations').innerHTML=Object.entries(T).sort((a,b)=>b[1].tot-a[1].tot||a[0].localeCompare(b[0])).map(([c,v])=>`<div class="nat${c==='FRA'?' isfr':''}" title="${esc(natName(c))}"><span class="flag">${flag(c)}</span><div><div class="cnt">${v.tot}</div><div class="code">${c}</div></div><div class="det">SL ${v.SL} · GS ${v.GS}<br>meilleure : ${v.best}e</div></div>`).join('');}
 
+// Français remontés
+{const F={};D.forEach(r=>r[10].split(', ').forEach(b=>{const [n0,c,p,...nm]=b.split(' ');if(c!=='FRA'||!nm.length)return;const k=nm.join(' ');(F[k]??=[]).push({bib:+n0,p:+p,lieu:r[1],date:r[0].slice(0,5),disc:r[3]});}));
+ document.querySelector('#frlist tbody').innerHTML=Object.entries(F).map(([k,v])=>({k,v,best:Math.min(...v.map(x=>x.p))})).sort((a,b)=>b.v.length-a.v.length||a.best-b.best||a.k.localeCompare(b.k)).map(({k,v,best})=>`<tr><td class="name">${esc(k)}</td><td class="n">${v.length}</td><td class="n">${best}e</td><td class="det">${v.map(x=>`${esc(x.lieu)} ${x.disc} ${x.date} : ${x.bib} → ${x.p}e`).join(' · ')}</td></tr>`).join('');}
+
 // graphique barres horizontales
 (function(){
  const rowH=24,top=8,left=170,right=60,W=760,max=10,H=top+D.length*rowH+26;
@@ -183,7 +198,7 @@ document.querySelector('#tbl tbody').innerHTML=D.map(r=>`<tr>
  <td class="n">${r[9]}</td>
  <td class="n ${r[11]?'nfr':''}">${r[11]||'–'}</td>
  <td class="n">${Math.min(...r[10].split(', ').map(b=>+b.split(' ')[2]))}e</td>
- <td class="bibs">${r[10].split(', ').map(b=>{const [n0,c,p]=b.split(' '),n=+n0,t=n>=50?`<b>${n}</b>`:`${n}`;return `<span class="bib${c==='FRA'?' fr':''}" title="${esc(natName(c))}, ${p}e de la 1re manche">${t}<span class="flag" aria-label="${c}">${flag(c)}</span><span class="pl${+p<=10?' top':''}">${p}e</span></span>`}).join('')}</td></tr>`).join('');
+ <td class="bibs">${r[10].split(', ').map(b=>{const [n0,c,p,...nm]=b.split(' '),n=+n0,t=n>=50?`<b>${n}</b>`:`${n}`,full=nm.join(' ');return `<span class="bib${c==='FRA'?' fr':''}" title="${full?esc(full)+', ':''}${esc(natName(c))}, ${p}e de la 1re manche">${t}<span class="flag" aria-label="${c}">${flag(c)}</span><span class="pl${+p<=10?' top':''}">${p}e</span>${full?`<span class="nm">${esc(full)}</span>`:''}</span>`}).join('')}</td></tr>`).join('');
 </script>
 </body>
 </html>

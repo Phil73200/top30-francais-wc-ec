@@ -1,5 +1,5 @@
--- Écart au 30e de la 1re manche + dossards 31+ dans le top 30, avec la nation et la place en M1 de chaque dossard
--- Liste des dossards 31+ au format « dossard nation place », ex. « 35 NOR 12 » = dossard 35, Norvège, 12e de la 1re manche
+-- Écart au 30e de la 1re manche + dossards 31+ dans le top 30, avec nation, place en M1 et nom de chaque dossard
+-- Liste des dossards 31+ au format « dossard nation place NOM Prénom », ex. « 35 NOR 7 DUPONT Jean »
 -- Coupe d'Europe (EC), SL et GS, saison 2026, hommes
 -- Base FISmainDB : A_raceal (courses alpines), A_resultal (résultats alpins)
 -- Pour les femmes : remplacer 'M' par 'W' ; pour une autre saison : changer 2026
@@ -19,6 +19,7 @@ courses AS (
 m1 AS (
   -- uniquement les coureurs classés en M1 (ayant un temps)
   SELECT res.Raceid, res.Bib, res.Nationcode AS nat_coureur,
+         CONCAT(UPPER(comp.Lastname), ' ', comp.Firstname) AS nom,
          CASE WHEN LOCATE(':', res.Timer1) > 0
               THEN SUBSTRING_INDEX(res.Timer1, ':', 1) * 60
                  + CAST(SUBSTRING_INDEX(res.Timer1, ':', -1) AS DECIMAL(6,2))
@@ -26,6 +27,7 @@ m1 AS (
          END AS t1
   FROM FISmainDB.A_resultal res
   JOIN courses c USING (Raceid)
+  LEFT JOIN FISmainDB.A_competitor comp ON comp.Competitorid = res.Competitorid
   WHERE res.Timer1 IS NOT NULL AND res.Timer1 <> ''
 ),
 classe AS (
@@ -49,7 +51,7 @@ top30 AS (
          SUM(c.Bib >= 31)                              AS nb_dossards_31_plus,
          SUM(c.Bib >= 31 AND c.nat_coureur = 'FRA')    AS nb_dossards_31_plus_FRA,
          GROUP_CONCAT(CASE WHEN c.Bib >= 31
-                           THEN CONCAT(c.Bib, ' ', c.nat_coureur, ' ', c.place_m1)
+                           THEN CONCAT(c.Bib, ' ', c.nat_coureur, ' ', c.place_m1, ' ', COALESCE(c.nom, '?'))
                       END ORDER BY c.t1 SEPARATOR ', ') AS dossards_31_plus
   FROM classe c
   JOIN seuil s USING (Raceid)
